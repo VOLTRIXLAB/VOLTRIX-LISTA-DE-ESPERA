@@ -1,7 +1,7 @@
 <div class="wl">
 <style>
 .wl { --ink:#0A0A1A; --panel:#141430; --line:#28284A; --volt:#C8F135; --w70:rgba(255,255,255,.75); --w50:rgba(255,255,255,.55); font-family:'Inter',sans-serif; background:var(--ink); color:#fff; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; overflow-x:clip; width:100%; max-width:100vw; }
-html, body { overflow-x:hidden; max-width:100%; margin:0; }
+html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
 .wl img, .wl svg { max-width:100%; }
 .wl *, .wl *::before, .wl *::after { box-sizing:border-box; }
 .wl a { color:inherit; }
@@ -102,6 +102,80 @@ html, body { overflow-x:hidden; max-width:100%; margin:0; }
   .wl .cell { border-right:none; border-bottom:1px solid #1E1E38 !important; } .wl .cell:last-child { border-bottom:none !important; }
   .wl .close { padding:30px 18px; } .wl .founder { padding:24px 20px; }
 }
+
+/* linea de tiempo animada (mismo efecto que la web oficial) */
+.wl .wlt-curva { margin:0 0 26px; }
+.wl .wlt-top { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:6px; }
+.wl .wlt-clock { position:relative; height:1.15em; min-width:3.6em; overflow:hidden; font-family:'DM Serif Display',serif; font-size:clamp(30px,4vw,44px); line-height:1.15; color:var(--volt); letter-spacing:-.5px; }
+.wl .wlt-v { display:block; white-space:nowrap; }
+.wl .wlt-v.is-in-up { animation:wltInUp .45s cubic-bezier(.2,.8,.2,1) both; }
+.wl .wlt-v.is-in-down { animation:wltInDown .45s cubic-bezier(.2,.8,.2,1) both; }
+.wl .wlt-v.is-out-up { position:absolute; left:0; top:0; animation:wltOutUp .45s cubic-bezier(.2,.8,.2,1) both; }
+.wl .wlt-v.is-out-down { position:absolute; left:0; top:0; animation:wltOutDown .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes wltInUp { from { transform:translateY(100%); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes wltInDown { from { transform:translateY(-100%); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes wltOutUp { from { transform:none; opacity:1; } to { transform:translateY(-100%); opacity:0; } }
+@keyframes wltOutDown { from { transform:none; opacity:1; } to { transform:translateY(100%); opacity:0; } }
+@keyframes wltStamp { 0% { opacity:0; transform:scale(1.7) rotate(-5deg); } 60% { opacity:1; transform:scale(.94) rotate(1deg); } 100% { opacity:1; transform:none; } }
+@keyframes wltPulse { from { transform:scale(1); opacity:.7; } to { transform:scale(3); opacity:0; } }
+.wl .wlt-cap { font-size:12px; color:rgba(255,255,255,.45); text-align:right; margin:0 0 6px; }
+.wl .wlt-cap em { font-style:normal; color:rgba(255,255,255,.3); }
+.wl .wlt-svg svg { display:block; width:100%; overflow:visible; }
+.wl .wlt-base { fill:none; stroke:rgba(255,255,255,.13); stroke-width:2; stroke-linecap:round; }
+.wl .wlt-trail { fill:none; stroke:var(--volt); stroke-width:2.5; stroke-linecap:round; }
+.wl .wlt-mk { fill:#0A0A1A; stroke:rgba(255,255,255,.3); stroke-width:1.5; transition:stroke .3s ease; }
+.wl .wlt-mk.is-past { stroke:var(--volt); }
+.wl .wlt-lb { font:700 10px Inter,system-ui,sans-serif; fill:rgba(255,255,255,.35); text-anchor:middle; letter-spacing:.5px; transition:fill .3s ease; }
+.wl .wlt-lb.is-past { fill:rgba(255,255,255,.6); }
+.wl .wlt-lb.is-on { fill:var(--volt); }
+.wl .wlt-hit { fill:transparent; cursor:pointer; }
+.wl .wlt-dot { fill:var(--volt); filter:drop-shadow(0 0 6px rgba(200,241,53,.7)); }
+.wl .wlt-pulse { fill:none; stroke:var(--volt); stroke-width:1.5; transform-box:fill-box; transform-origin:center; animation:wltPulse 2s ease-out infinite; }
+.wl .wlt-curva.is-static .wlt-dot, .wl .wlt-curva.is-static .wlt-pulse, .wl .wlt-curva.is-static .wlt-clock { display:none; }
+
+/* que es voltrix */
+.wl .cx { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 18px; text-align:left; }
+.wl .cx-i { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px 22px 20px; }
+.wl .cx-i h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:21px; line-height:1.2; margin:0 0 6px; }
+.wl .cx-dose { font-size:13px; font-weight:800; color:var(--volt); margin:0 0 10px; line-height:1.45; }
+.wl .cx-i p.d { font-size:13.5px; color:var(--w70); line-height:1.6; margin:0 0 12px; }
+.wl .facts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 36px; }
+.wl .facts span { font-size:12.5px; font-weight:700; color:#fff; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:999px; padding:7px 14px; }
+.wl .facts span b { color:var(--volt); font-weight:800; }
+.wl .fit { display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:left; }
+.wl .fit > div { border-radius:18px; padding:22px; border:1px solid var(--line); background:rgba(255,255,255,.02); }
+.wl .fit .yes { border-color:rgba(200,241,53,.3); background:rgba(200,241,53,.04); }
+.wl .fit h3 { margin:0 0 12px; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--w50); }
+.wl .fit .yes h3 { color:var(--volt); }
+.wl .fit ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.wl .fit li { position:relative; padding-left:22px; font-size:14px; line-height:1.55; color:var(--w70); }
+.wl .fit li::before { position:absolute; left:0; top:0; font-weight:800; }
+.wl .fit .yes li::before { content:'\2713'; color:var(--volt); }
+.wl .fit .no li::before { content:'\2715'; color:#F87171; }
+.wl .fit-note { font-size:12.5px; color:var(--w50); margin:14px 0 0; text-align:center; }
+.wl .btn-volt { display:inline-block; margin-top:26px; padding:15px 28px; border-radius:10px; background:var(--volt); color:var(--ink); font-weight:800; font-size:14px; text-decoration:none; }
+.wl .center { text-align:center; }
+@media (max-width:700px) {
+  .wl .cx, .wl .fit { grid-template-columns:1fr; }
+  .wl .cx-i { padding:18px 18px 16px; }
+  .wl .btn-volt { display:block; text-align:center; }
+  .wl .wlt-cap { display:none; }
+  .wl .wlt-top { margin-bottom:0; }
+  /* Al hacer scroll hacia abajo la curva y la tarjeta se quedan fijas y cada tramo cambia de momento del día */
+  .wl .wlt-pin { position:sticky; top:14px; }
+  .wl .grid2.is-stories { display:block; border:0; border-radius:0; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  .wl .wlt-track { display:flex; flex-direction:column; height:100%; will-change:transform; transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+  .wl .grid2.is-stories .cell { flex:0 0 100%; min-height:0; box-sizing:border-box; overflow:hidden; background:#10102A; border:1px solid #1E1E38 !important; border-radius:18px; padding:30px 24px 28px; opacity:.25; transition:opacity .5s ease; }
+  .wl .grid2.is-stories .cell.is-active { opacity:1; }
+  .wl .grid2.is-stories .cell .hora { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); margin:0; }
+  .wl .grid2.is-stories .cell h3 { font-size:20px; }
+  .wl .grid2.is-stories .cell p { font-size:14px; }
+  .wl .grid2.is-stories .cell.is-active .tag { animation:wltStamp .5s cubic-bezier(.2,.8,.2,1) .45s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl .wlt-track, .wl .grid2.is-stories .cell, .wl .wlt-mk, .wl .wlt-lb { transition:none !important; }
+  .wl .wlt-v, .wl .wlt-pulse, .wl .grid2.is-stories .cell .tag { animation:none !important; }
+}
 </style>
 
 <div class="nav"><img src="{{ 'logo-voltrix.png' | asset_url }}" alt="Voltrix" width="90" height="24"></div>
@@ -153,13 +227,62 @@ html, body { overflow-x:hidden; max-width:100%; margin:0; }
   <p class="eyebrow">El problema</p>
   <h2>No es que tengas poca energía.<br><em>Es que nadie te lo está poniendo fácil.</em></h2>
   <p class="lead">Haces todo bien: comes, duermes, entrenas. Y aun así tu día tiene siempre los mismos cinco momentos.</p>
-  <div class="grid2">
+  <div class="wlt-stage">
+  <div class="wlt-pin">
+    <div class="wlt-curva" aria-hidden="true">
+      <div class="wlt-top">
+        <div class="wlt-clock"><span class="wlt-v">9:00</span></div>
+        <p class="wlt-cap">Tu energía a lo largo del día <em>· ilustrativa</em></p>
+      </div>
+      <div class="wlt-svg"></div>
+    </div>
+    <div class="grid2" data-wlt-grid>
     <div class="cell"><p class="hora">9:00</p><h3>El café ya no te despierta igual</h3><p>Lo tomas, notas un pico y en una hora estás igual que antes. La cafeína sola, sin nada que la acompañe, va a picos.</p><span class="tag">Culpable: cafeína sola</span></div>
     <div class="cell"><p class="hora">12:00</p><h3>Bebes agua pero sigues con sed</h3><p>El agua sola no repone lo que pierdes. Sin sodio, potasio y magnesio en dosis útiles, te hidratas menos de lo que crees.</p><span class="tag">Culpable: agua sin electrolitos</span></div>
     <div class="cell"><p class="hora">15:00</p><h3>El bajón inevitable de la tarde</h3><p>Llegas a media tarde sin depósito, con otro café a medio camino y la lista a medias.</p><span class="tag">Culpable: foco sin L-teanina</span></div>
     <div class="cell"><p class="hora">19:00</p><h3>El gym que no rinde como antes</h3><p>Semanas con los mismos pesos. No es la rutina ni las ganas: tu cuerpo rinde con lo que le das, y a media tarde ya no queda nada.</p><span class="tag">Culpable: entreno sin creatina</span></div>
     <div class="cell cell--full"><p class="hora">22:00</p><h3>Cierras el portátil, pero la cabeza no</h3><p>Sigues dándole vueltas a lo de hoy y a lo de mañana. Llevas el día entero en tensión y a la noche todavía no has bajado el ritmo.</p><span class="tag">Culpable: estrés sin ashwagandha</span></div>
+    </div>
   </div>
+  </div>
+</section>
+
+<!-- QUE ES VOLTRIX -->
+<section class="wrap section center" id="que-es">
+  <p class="eyebrow">Qué es Voltrix</p>
+  <h2>Una cucharada al día.<br><em>Ocho ingredientes, cuatro complejos.</em></h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto;">Voltrix Daily Performance Formula es un polvo con sabor limón/lima y sin azúcar que mezclas con agua cada mañana. Cada complejo responde a uno de los cinco momentos de arriba, y la dosis de cada ingrediente está escrita en la etiqueta.</p>
+  <div class="cx">
+    <div class="cx-i"><h3>Hydra Performance Complex</h3><p class="cx-dose">Sodio 600 mg · Potasio 300 mg · Magnesio bisglicinato 100 mg</p><p class="d">Electrolitos para que el agua que bebes cuente.</p><span class="tag">Responde a: agua sin electrolitos</span></div>
+    <div class="cx-i"><h3>Focus &amp; Energy Complex</h3><p class="cx-dose">L-teanina 200 mg + cafeína natural 100 mg (ratio 2:1)</p><p class="d">La cafeína acompañada de L-teanina, en vez de cafeína sola.</p><span class="tag">Responde a: cafeína sola</span></div>
+    <div class="cx-i"><h3>Performance Complex</h3><p class="cx-dose">Creatina monohidrato 3.000 mg + taurina 500 mg</p><p class="d">Creatina en dosis completa, cada día y no solo los días de gimnasio.</p><span class="tag">Responde a: entreno sin creatina</span></div>
+    <div class="cx-i"><h3>Stress &amp; Recovery Complex</h3><p class="cx-dose">Ashwagandha KSM-66® 300 mg</p><p class="d">Para el día que no se apaga cuando cierras el portátil.</p><span class="tag">Responde a: estrés sin ashwagandha</span></div>
+  </div>
+  <div class="facts">
+    <span><b>30</b> tomas por bote</span><span><b>8,5 g</b> por toma</span><span>Limón/lima, <b>sin azúcar</b></span><span><b>49,99 €</b> el bote · 1,67 €/día</span>
+  </div>
+  <div class="fit">
+    <div class="yes">
+      <h3>Es para ti si</h3>
+      <ul>
+        <li>Trabajas muchas horas y entrenas con constancia.</li>
+        <li>Haces lo básico bien (comes, duermes, entrenas) y sientes que rindes por debajo de lo que podrías.</li>
+        <li>Lees las etiquetas y quieres ver las dosis reales.</li>
+        <li>Prefieres una sola toma a cuatro botes.</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>No es para ti si</h3>
+      <ul>
+        <li>Buscas resultados en 48 horas: es un hábito diario, no un chute.</li>
+        <li>Eres atleta de competición, menor de 18 años, o estás embarazada o en lactancia.</li>
+        <li>Evitas la cafeína: cada toma lleva 100 mg.</li>
+        <li>Buscas un milagro: aquí hay dosis y etiqueta, no promesas.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fit-note">Si tomas medicación o tienes una condición médica, consúltalo con tu médico antes de empezar.</p>
+  <a href="#unirme" class="btn-volt">Quiero mi guía y mi 25 % →</a>
 </section>
 
 <!-- OFERTA -->
@@ -259,6 +382,184 @@ html, body { overflow-x:hidden; max-width:100%; margin:0; }
     var m = /[?&]a=([a-z]+)/.exec(location.search), h = document.querySelector('[data-wl-h1]');
     if (m && V[m[1]] && h) h.innerHTML = V[m[1]];
   } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  /* Linea de tiempo del dia (mismo efecto que la web oficial). Movil: la curva y la tarjeta se quedan fijas al hacer scroll hacia abajo,
+     cada tramo cambia de tarjeta con animacion y un punto recorre la curva. Escritorio: curva y rejilla estaticas. */
+  var NS = 'http://www.w3.org/2000/svg';
+  var ENERGY = [85, 60, 30, 12, 45]; // forma ilustrativa, no son datos medidos
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function init() {
+    var grid = document.querySelector('[data-wlt-grid]');
+    var wrap = document.querySelector('.wlt-curva');
+    var stage = document.querySelector('.wlt-stage'), pin = document.querySelector('.wlt-pin');
+    if (!grid || !wrap || !stage || !pin || grid.getAttribute('data-wlt-init')) return;
+    grid.setAttribute('data-wlt-init', '1');
+    var items = Array.prototype.slice.call(grid.children), n = items.length;
+    var mq = window.matchMedia('(max-width: 700px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // el bloque fijo necesita overflow-x: clip; sin soporte se deja la rejilla normal
+    var canPin = !!(window.CSS && CSS.supports && CSS.supports('overflow-x', 'clip') && CSS.supports('position', 'sticky'));
+    var holder = wrap.querySelector('.wlt-svg'), clock = wrap.querySelector('.wlt-clock');
+    var hours = items.map(function (it) { return (it.querySelector('.hora') || {}).textContent || ''; });
+
+    var W = 0, H = 140, TOP = 16, BOT = 34, PADX = 20;
+    var svg, base, trail, dot, pulse, mks = [], lbs = [], lens = [], total = 0;
+    var cur = 0, curLen = 0, raf = 0, current = 0;
+
+    function energyAt(k) {
+      if (n === ENERGY.length) return ENERGY[k];
+      var f = k / (n - 1) * (ENERGY.length - 1), i = Math.floor(f), t = f - i;
+      return ENERGY[i] + ((ENERGY[Math.min(i + 1, ENERGY.length - 1)] - ENERGY[i]) * t);
+    }
+    function build() {
+      W = holder.clientWidth || 300; H = W > 700 ? 160 : 140;
+      holder.innerHTML = '';
+      svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, 'aria-hidden': 'true', focusable: 'false' }, holder);
+      var pts = items.map(function (_, k) { return { x: PADX + (W - PADX * 2) * (k / (n - 1)), y: TOP + (1 - energyAt(k) / 100) * (H - TOP - BOT) }; });
+      var d = 'M' + pts[0].x + ' ' + pts[0].y;
+      for (var i = 0; i < n - 1; i++) {
+        var p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, n - 1)];
+        d += ' C' + (p1.x + (p2.x - p0.x) / 6) + ' ' + (p1.y + (p2.y - p0.y) / 6) + ' ' + (p2.x - (p3.x - p1.x) / 6) + ' ' + (p2.y - (p3.y - p1.y) / 6) + ' ' + p2.x + ' ' + p2.y;
+      }
+      base = el('path', { d: d, 'class': 'wlt-base' }, svg);
+      trail = el('path', { d: d, 'class': 'wlt-trail' }, svg);
+      total = base.getTotalLength();
+      trail.style.strokeDasharray = total;
+      lens = pts.map(function (p) {
+        var lo = 0, hi = total;
+        for (var j = 0; j < 22; j++) { var m = (lo + hi) / 2; if (base.getPointAtLength(m).x < p.x) lo = m; else hi = m; }
+        return (lo + hi) / 2;
+      });
+      mks = []; lbs = [];
+      pts.forEach(function (p, k) {
+        mks.push(el('circle', { cx: p.x, cy: p.y, r: 4.5, 'class': 'wlt-mk' }, svg));
+        var t = el('text', { x: p.x, y: H - 10, 'class': 'wlt-lb' }, svg);
+        t.textContent = (hours[k] || '').replace(':00', 'h');
+        lbs.push(t);
+        var hit = el('circle', { cx: p.x, cy: p.y, r: 22, 'class': 'wlt-hit' }, svg);
+        hit.addEventListener('click', function () { if (on) scrollToStep(k); });
+      });
+      pulse = el('circle', { r: 5, 'class': 'wlt-pulse' }, svg);
+      dot = el('circle', { r: 6, 'class': 'wlt-dot' }, svg);
+      place(curLen); paintMarks();
+    }
+    function place(len) {
+      curLen = len;
+      var pt = base.getPointAtLength(len);
+      dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+      pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+      trail.style.strokeDashoffset = total - len;
+    }
+    function paintMarks() {
+      mks.forEach(function (m, k) { m.classList.toggle('is-past', k <= cur); });
+      lbs.forEach(function (l, k) { l.classList.toggle('is-past', k < cur); l.classList.toggle('is-on', k === cur); });
+    }
+    function setClock(k, dir) {
+      var txt = hours[k] || '';
+      var old = clock.querySelector('.wlt-v:not([class*="is-out"])');
+      if (old && old.textContent === txt) return;
+      if (reduce || !old) { if (old) old.textContent = txt; return; }
+      clock.querySelectorAll('[class*="is-out"]').forEach(function (x) { x.remove(); });
+      var nu = document.createElement('span');
+      nu.className = 'wlt-v is-in-' + (dir > 0 ? 'up' : 'down'); nu.textContent = txt;
+      clock.appendChild(nu);
+      old.className = 'wlt-v is-out-' + (dir > 0 ? 'up' : 'down');
+      setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); nu.className = 'wlt-v'; }, 480);
+    }
+    function setActive(k) {
+      var dir = k >= current ? 1 : -1;
+      current = k; cur = k;
+      paintMarks(); setClock(k, dir);
+      var target = lens[k];
+      cancelAnimationFrame(raf);
+      if (reduce) { place(target); return; }
+      var from = curLen, t0 = performance.now(), dur = Math.min(900, 380 + Math.abs(target - from) * 1.3);
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / dur);
+        place(from + (target - from) * ease(t));
+        if (t < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+
+    var track = document.createElement('div'); track.className = 'wlt-track';
+    var idx = 0, on = false, ticking = false;
+    function paintCards() { items.forEach(function (it, k) { it.classList.toggle('is-active', k === idx); }); }
+    function go(i) {
+      idx = Math.max(0, Math.min(n - 1, i));
+      track.style.transform = 'translateY(' + (-idx * 100) + '%)';
+      paintCards(); setActive(idx);
+    }
+    function step() { return Math.max(240, Math.round(window.innerHeight * 0.5)); }
+    function layout() {
+      if (!on) { grid.style.height = ''; stage.style.height = ''; return; }
+      var h = 0;
+      grid.style.height = 'auto'; track.style.height = 'auto';
+      items.forEach(function (it) { it.style.flex = '0 0 auto'; });
+      items.forEach(function (it) { h = Math.max(h, it.offsetHeight); });
+      items.forEach(function (it) { it.style.flex = ''; });
+      track.style.height = ''; grid.style.height = h + 'px';
+      stage.style.height = (pin.offsetHeight + (n - 1) * step()) + 'px';
+      onScroll();
+    }
+    function progress() {
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      var range = stage.offsetHeight - pin.offsetHeight;
+      var p = range > 0 ? (top - stage.getBoundingClientRect().top) / range : 0;
+      return { p: Math.max(0, Math.min(1, p)), range: range, top: top };
+    }
+    function onScroll() {
+      if (!on || ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var i = Math.min(n - 1, Math.floor(progress().p * n));
+        if (i !== idx) go(i);
+      });
+    }
+    function scrollToStep(k) {
+      var g = progress();
+      var y = window.scrollY + stage.getBoundingClientRect().top - g.top + ((k + 0.5) / n) * g.range;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function enable() {
+      var want = canPin && mq.matches;
+      if (want === on) return;
+      on = want;
+      if (on) {
+        items.forEach(function (it) { track.appendChild(it); });
+        grid.appendChild(track);
+        grid.classList.add('is-stories');
+        idx = -1; go(0); layout();
+      } else {
+        grid.classList.remove('is-stories');
+        items.forEach(function (it) { it.classList.remove('is-active'); grid.appendChild(it); });
+        if (track.parentNode) track.parentNode.removeChild(track);
+        track.style.transform = ''; layout();
+      }
+    }
+    function syncStatic() {
+      // sin modo animado (escritorio o sin soporte): curva completa y fija, sin punto ni reloj
+      wrap.classList.toggle('is-static', !on);
+      if (!on) { cur = n - 1; current = n - 1; paintMarks(); place(lens[n - 1]); }
+    }
+    build();
+    var lastW = holder.clientWidth;
+    window.addEventListener('resize', function () {
+      enable(); layout();
+      if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; build(); place(lens[cur] || 0); }
+      syncStatic();
+    });
+    enable(); syncStatic();
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 <script>
