@@ -60,12 +60,21 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
 .wl .hora { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--volt); margin-bottom:10px; }
 .wl .cell h3 { font-size:16px; font-weight:800; margin:0 0 7px; line-height:1.3; }
 .wl .cell p { font-size:13px; color:var(--w70); line-height:1.65; margin:0 0 10px; }
-.wl .mec-t { font-size:17px; line-height:1.75; max-width:720px; }
-.wl .mec-p { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:720px; margin:32px auto 0; }
-.wl .mec-p div { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 8px; }
-.wl .mec-p span { display:block; font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--w50); margin-bottom:6px; }
-.wl .mec-p b { display:block; font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(22px,3.2vw,34px); line-height:1.1; color:var(--volt); white-space:nowrap; }
-.wl .mec-p em { display:block; font-style:normal; font-size:13px; color:var(--w70); margin-top:4px; }
+.wl .mec-q { font-family:'DM Serif Display',serif; font-size:clamp(19px,2.4vw,26px); line-height:1.4; max-width:720px; margin:0 auto 22px; }
+.wl .mec-i { color:var(--w70); margin:0 0 20px; }
+.wl .mec-i b { color:#fff; }
+.wl .mec-p { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:980px; margin:0 auto 32px; text-align:left; }
+.wl .mec-p div { background:linear-gradient(180deg,rgba(200,241,53,.05),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:18px 14px; display:flex; flex-direction:column; }
+.wl .mec-p span { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--w50); margin-bottom:6px; }
+.wl .mec-p b { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(22px,2.4vw,30px); line-height:1.1; color:var(--volt); }
+.wl .mec-p b i { font-style:normal; font-size:.6em; opacity:.8; }
+.wl .mec-p em { font-style:normal; font-size:12.5px; font-weight:600; color:var(--w70); margin-top:4px; }
+.wl .mec-p p { font-size:12.5px; line-height:1.5; color:var(--w50); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+.wl .mec-rt { font-size:11px; font-weight:800; letter-spacing:2.4px; text-transform:uppercase; color:var(--volt); margin:0 0 12px; }
+.wl .mec-r { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.wl .mec-r span { padding:9px 16px; border:1px solid rgba(200,241,53,.35); border-radius:999px; font-size:13.5px; font-weight:600; }
+.wl .mec-r span::before { content:"\2713\FE0E  "; color:var(--volt); font-weight:800; }
+@media (max-width:900px){ .wl .mec-p { grid-template-columns:1fr 1fr; } }
 .wl .tag { display:inline-block; font-size:11px; font-weight:700; color:var(--volt); background:rgba(200,241,53,.08); border:1px solid rgba(200,241,53,.18); border-radius:6px; padding:3px 10px; }
 /* solucion */
 .wl .cell .ing { font-size:15px; font-weight:800; margin:0 0 8px; line-height:1.35; color:#fff; }
@@ -257,12 +266,16 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
 <section class="wrap section center" id="sistema">
   <p class="eyebrow">El mecanismo</p>
   <h2>The 3PM <em>System</em></h2>
-  <p class="lead mec-t" style="margin-left:auto;margin-right:auto;">El bajón de las 3 no aparece por falta de estimulación, sino porque el estrés drena tu enfoque mientras el café sigue exigiendo energía que ya no tienes disponible. Este System sincroniza Creapure para abastecer la energía celular, KSM-66 para contener el desgaste del estrés y Suntheanine para mantener una concentración serena, sin esconder dosis en mezclas propias. El resultado es energía estable para dominar la jornada, entrenar fuerte después del trabajo y llegar a casa con paciencia, sin temblores ni desplome.</p>
+  <p class="mec-q">El bajón de las 3 no aparece por falta de estimulación, sino porque el estrés drena tu enfoque mientras el café sigue exigiendo energía que ya no tienes disponible.</p>
+  <p class="mec-i">Este System sincroniza cuatro piezas, <b>sin esconder dosis en mezclas propias</b>:</p>
   <div class="mec-p">
-    <div><span>Energía</span><b>3.000 mg</b><em>Creapure</em></div>
-    <div><span>Estrés</span><b>300 mg</b><em>KSM-66</em></div>
-    <div><span>Foco</span><b>200 mg</b><em>Suntheanine</em></div>
+    <div><span>Hidratación</span><b>Electrolitos</b><em>Sodio 600 mg · Potasio 300 mg · Magnesio 100 mg</em><p>Para que el agua que bebes cuente.</p></div>
+    <div><span>Energía</span><b>3.000 mg</b><em>Creapure®</em><p>Abastece la energía celular.</p></div>
+    <div><span>Estrés</span><b>300 mg</b><em>KSM-66®</em><p>Contiene el desgaste del estrés.</p></div>
+    <div><span>Foco</span><b>200 mg <i>+ 100 mg</i></b><em>Suntheanine® + cafeína</em><p>Mantiene una concentración serena.</p></div>
   </div>
+  <p class="mec-rt">El resultado</p>
+  <div class="mec-r"><span>Energía estable para dominar la jornada</span><span>Entrenar fuerte después del trabajo</span><span>Llegar a casa con paciencia</span></div>
 </section>
 
 <!-- QUE ES VOLTRIX -->
