@@ -196,7 +196,7 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
   <header class="hero" id="unirme">
     <p class="eyebrow">Guía gratis · 8 capítulos, sin humo</p>
     <h1 data-wl-h1>8 cosas que casi nadie te cuenta sobre <em>rendir cada día</em></h1>
-    <p class="sub">Hidratación, cortisol, cafeína y recuperación explicados con estudios, no con marketing. Gratis, en tu email al momento.</p>
+    <p class="sub" data-wl-sub>Hidratación, cortisol, cafeína y recuperación explicados con estudios, no con marketing. Gratis, en tu email al momento.</p>
     <div class="hero-body">
       <img class="hero-cover" src="{{ 'guia-portada.webp' | asset_url }}" alt="Portada de la Guía de Rendimiento Diario de Voltrix" width="640" height="828" loading="eager" fetchpriority="high" decoding="async">
       <div class="card">
@@ -390,17 +390,27 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
 </div>
 
 <script>
-/* Mismo mensaje que el anuncio: ?a=gasolina | botes | rendir | cafe cambia solo el titular. */
+/* Mismo mensaje que el anuncio: ?a=gasolina | botes | rendir | cafe | foco | gym | estres cambia el titular (y el subtítulo en foco, gym y estres). */
 (function () {
   try {
     var V = {
       gasolina: 'Duermes tus horas y a las 4 de la tarde se te cae el día. <em>Esto dicen los estudios</em>',
       botes: 'Antes de comprar el quinto bote, <em>lee lo que dicen los estudios</em>',
       rendir: 'Lo haces todo bien y sigues sin rendir lo que podrías. <em>Esto dicen los estudios</em>',
-      cafe: 'Otro café y a las 4 se te cae el día igual. <em>Esto dicen los estudios</em>'
+      cafe: 'Otro café y a las 4 se te cae el día igual. <em>Esto dicen los estudios</em>',
+      foco: 'Te tomas 3 cafés al día y aun así <em>el bajón de media tarde no se va.</em>',
+      gym: '¿Comes y descansas bien y aun así <em>rindes menos de lo que te gustaría?</em>',
+      estres: 'Entrenas, comes bien y duermes. <em>Lo que te frena es el estrés que no ves.</em>'
+    };
+    var S = {
+      foco: 'Tiene una explicación y la hemos resumido en una guía de 8 capítulos, con estudios y sin marketing. Gratis, en tu email al momento.',
+      gym: 'Tiene una explicación y la hemos resumido en una guía de 8 capítulos, con estudios y sin marketing. Gratis, en tu email al momento.',
+      estres: 'Tiene una explicación y la hemos resumido en una guía de 8 capítulos, con estudios y sin marketing. Gratis, en tu email al momento.'
     };
     var m = /[?&]a=([a-z]+)/.exec(location.search), h = document.querySelector('[data-wl-h1]');
     if (m && V[m[1]] && h) h.innerHTML = V[m[1]];
+    var sb = document.querySelector('[data-wl-sub]');
+    if (m && S[m[1]] && sb) sb.textContent = S[m[1]];
   } catch (e) {}
 })();
 </script>
