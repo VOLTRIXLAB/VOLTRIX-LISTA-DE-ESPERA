@@ -390,7 +390,7 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
 </div>
 
 <script>
-/* Mismo mensaje que el anuncio: ?a=gasolina | botes | rendir | cafe | foco | gym | estres cambia el titular (y el subtítulo en foco, gym y estres). */
+/* Mismo mensaje que el anuncio: ?a=gasolina | botes | rendir | cafe | bajon | pesos | estresoculto cambia el titular (y el subtítulo en bajon, pesos y estresoculto). */
 (function () {
   try {
     var V = {
@@ -398,14 +398,14 @@ html, body { overflow-x:hidden; overflow-x:clip; max-width:100%; margin:0; }
       botes: 'Antes de comprar el quinto bote, <em>lee lo que dicen los estudios</em>',
       rendir: 'Lo haces todo bien y sigues sin rendir lo que podrías. <em>Esto dicen los estudios</em>',
       cafe: 'Otro café y a las 4 se te cae el día igual. <em>Esto dicen los estudios</em>',
-      foco: 'Por qué el bajón de media tarde sigue ahí aunque tomes 3 cafés. <em>La explicación, en una guía gratis</em>',
-      gym: 'Por qué rindes menos aunque comas y descanses bien. <em>La explicación, en una guía gratis</em>',
-      estres: 'Entrenas, comes bien y duermes: <em>por qué el estrés que no ves te frena</em>. La explicación, en una guía gratis'
+      bajon: 'Por qué el bajón de media tarde sigue ahí aunque tomes 3 cafés. <em>La explicación, en una guía gratis</em>',
+      pesos: 'Por qué rindes menos aunque comas y descanses bien. <em>La explicación, en una guía gratis</em>',
+      estresoculto: 'Entrenas, comes bien y duermes: <em>por qué el estrés que no ves te frena</em>. La explicación, en una guía gratis'
     };
     var S = {
-      foco: 'Qué pasa en tu cuerpo a media tarde, por qué el café no basta y qué dicen los estudios. 8 capítulos, gratis, en tu email al momento.',
-      gym: 'Por qué se estancan los pesos aunque lo hagas todo bien: hidratación, cortisol y recuperación explicados con estudios. 8 capítulos, gratis, en tu email al momento.',
-      estres: 'Qué dicen los estudios sobre el cortisol cuando encadenas días largos, y cómo afecta a tu foco y a tu recuperación. 8 capítulos, gratis, en tu email al momento.'
+      bajon: 'Qué pasa en tu cuerpo a media tarde, por qué el café no basta y qué dicen los estudios. 8 capítulos, gratis, en tu email al momento.',
+      pesos: 'Por qué se estancan los pesos aunque lo hagas todo bien: hidratación, cortisol y recuperación explicados con estudios. 8 capítulos, gratis, en tu email al momento.',
+      estresoculto: 'Qué dicen los estudios sobre el cortisol cuando encadenas días largos, y cómo afecta a tu foco y a tu recuperación. 8 capítulos, gratis, en tu email al momento.'
     };
     var m = /[?&]a=([a-z]+)/.exec(location.search), h = document.querySelector('[data-wl-h1]');
     if (m && V[m[1]] && h) h.innerHTML = V[m[1]];
